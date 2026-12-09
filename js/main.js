@@ -1,40 +1,47 @@
-
-const dialog = document.getElementById("orderDialog");
-const form = document.getElementById("orderForm");
-const closeButton = document.getElementById("closeDialog");
-const selectedProduct = document.getElementById("selectedProduct");
-const formMessage = document.getElementById("formMessage");
-
-document.querySelectorAll(".order-button").forEach(button => {
-    button.addEventListener("click", () => {
-        form.reset();
-        formMessage.textContent = "";
-
-        selectedProduct.value = button.dataset.product;
-        document.getElementById("orderTopic").value = "order";
-
-        dialog.showModal();
-    });
+// Минимальная интерактивность HTML/CSS-версии: dialog и HTML-валидация.
+const dialog = document.querySelector(".order-dialog");
+document.querySelectorAll("[data-order]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const form = dialog.querySelector("form");
+    form.reset();
+    form.elements.product.value = button.dataset.order;
+    dialog.showModal();
+  });
 });
-
-closeButton.addEventListener("click", () => {
+dialog
+  .querySelector("[data-close]")
+  .addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (event) => {
+  const rect = dialog.getBoundingClientRect();
+  if (
+    event.target === dialog &&
+    (event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom)
+  )
     dialog.close();
 });
-
-dialog.addEventListener("click", event => {
-    if (event.target === dialog) {
-        dialog.close();
-    }
-});
-
-form.addEventListener("submit", event => {
+document.querySelectorAll("[data-order-form]").forEach((form) => {
+  const message = form.querySelector(".order-form__message");
+  form.addEventListener("reset", () => {
+    message.textContent = "";
+  });
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-    }
-
-    formMessage.textContent = "Форма успешно отправлена!";
+    if (!form.reportValidity()) return;
     form.reset();
+    message.textContent =
+      "Заявка подготовлена. Это учебная демонстрация: данные не отправлены.";
+  });
 });
+const order = document.querySelector(".order-panel form");
+if (order) {
+  const selected = new URLSearchParams(location.search).get("product");
+  if (
+    [...order.elements.product.options].some(
+      (option) => option.value === selected,
+    )
+  )
+    order.elements.product.value = selected;
+}
