@@ -1,4 +1,3 @@
-// Минимальная интерактивность HTML/CSS-версии: dialog и HTML-валидация.
 const dialog = document.querySelector(".order-dialog");
 document.querySelectorAll("[data-order]").forEach((button) => {
   button.addEventListener("click", () => {
