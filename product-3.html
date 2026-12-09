@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мышь Point — ShopProject</title>
+    <meta
+      name="description"
+      content="Мышь Point. Учебный магазин техники и аксессуаров для рабочего места ShopProject."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__logo" href="index.html">ShopProject</a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заказ</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main class="page" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a class="breadcrumbs__link" href="index.html">Главная</a> /
+        <span aria-current="page">Мышь Point</span>
+      </nav>
+      <h1>Мышь Point</h1>
+      <div class="product-detail">
+        <img
+          class="product-detail__image"
+          src="images/product-3.webp"
+          width="480"
+          height="360"
+          alt="Мышь Point"
+        />
+        <section>
+          <h2>О товаре</h2>
+          <p>Точный сенсор и удобная форма для повседневных задач.</p>
+          <p class="product-detail__price">2490 ₽</p>
+          <button class="button button--primary" type="button" data-order="3">
+            Заказать
+          </button>
+          <p>
+            <a href="order.html?product=3">Оформить на отдельной странице</a>
+          </p>
+        </section>
+      </div>
+      <section class="section">
+        <h2>Характеристики</h2>
+        <div
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-label="Характеристики товара"
+        >
+          <table class="product-table">
+            <caption>
+              Параметры Мышь Point
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col">Значение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Категория</th>
+                <td>Периферия</td>
+              </tr>
+              <tr>
+                <th scope="row">Цена</th>
+                <td>2490 ₽</td>
+              </tr>
+              <tr>
+                <th scope="row">Наличие</th>
+                <td>В наличии</td>
+              </tr>
+              <tr>
+                <th scope="row">Гарантия</th>
+                <td>12 месяцев (учебные данные)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <dialog class="order-dialog" aria-labelledby="dialog-title">
+      <div class="order-dialog__header">
+        <h2 id="dialog-title">Заявка на товар</h2>
+        <button
+          class="button button--secondary order-dialog__close"
+          type="button"
+          data-close
+        >
+          Закрыть
+        </button>
+      </div>
+      <form class="order-form" data-order-form>
+        <input type="hidden" name="source" value="modal" />
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-name">Имя *</label
+          ><input
+            class="order-form__input"
+            id="modal-name"
+            name="name"
+            type="text"
+            required
+            minlength="2"
+            maxlength="80"
+            autocomplete="name"
+            placeholder="Ваше имя"
+          />
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-email"
+            >Электронная почта *</label
+          ><input
+            class="order-form__input"
+            id="modal-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="name@example.com"
+          />
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-phone">Телефон *</label
+          ><input
+            class="order-form__input"
+            id="modal-phone"
+            name="phone"
+            type="tel"
+            required
+            pattern="\+?[0-9][0-9 \(\)\-]{8,20}[0-9]"
+            autocomplete="tel"
+            placeholder="+7 (999) 123-45-67"
+          />
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-product"
+            >Товар или тема *</label
+          ><select
+            class="order-form__input"
+            id="modal-product"
+            name="product"
+            required
+          >
+            <option value="">Выберите товар</option>
+            <option value="1">Наушники Air Studio</option>
+            <option value="2">Клавиатура Type 75</option>
+            <option value="3">Мышь Point</option>
+            <option value="question">Вопрос о магазине</option>
+          </select>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-date">Удобная дата</label
+          ><input
+            class="order-form__input"
+            id="modal-date"
+            name="date"
+            type="date"
+          />
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="modal-comment"
+            >Комментарий</label
+          ><textarea
+            class="order-form__input"
+            id="modal-comment"
+            name="comment"
+            rows="3"
+            maxlength="1000"
+          ></textarea>
+        </div>
+        <label class="order-form__agreement" for="modal-agreement"
+          ><input
+            id="modal-agreement"
+            name="agreement"
+            type="checkbox"
+            required
+          />
+          Согласен на обработку введённых данных *</label
+        >
+        <p class="order-form__hint">
+          * Обязательные поля. Учебная форма: данные не отправляются.
+        </p>
+        <div class="order-form__actions">
+          <button class="button button--primary" type="submit">
+            Подготовить заявку</button
+          ><button class="button button--secondary" type="reset">
+            Очистить
+          </button>
+        </div>
+        <p class="order-form__message" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+    <footer class="site-footer" id="contacts">
+      <div class="site-footer__inner">
+        <p>© 2026 ShopProject · Учебный проект</p>
+        <a href="mailto:shop@example.com">shop@example.com</a>
+        <nav aria-label="Разделы главной">
+          <a href="index.html#advantages">Преимущества</a> ·
+          <a href="index.html#popular">Популярные товары</a> ·
+          <a href="contacts.html">Обратная связь</a>
+        </nav>
+      </div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+  </body>
+</html>
